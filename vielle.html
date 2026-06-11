@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veille — Ransomwares | Rayane Rebaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0D0D0D;
+      --surface: #151515;
+      --border: #222222;
+      --text: #F0EDE8;
+      --muted: #8C9BAB;
+      --accent: #3B82F6;
+      --accent-dim: rgba(59,130,246,0.12);
+      --red: #EF4444;
+      --red-dim: rgba(239,68,68,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .burger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* LAYOUT */
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .page {
+      padding: 7rem 1.5rem 5rem;
+    }
+
+    /* HEADER */
+    .page-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--red);
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 1rem;
+    }
+    .page-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .page-title em {
+      font-style: normal;
+      color: var(--red);
+    }
+    .page-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 3rem;
+    }
+
+    /* INTRO CARD */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      border-radius: 0 10px 10px 0;
+      padding: 1.5rem 2rem;
+      margin-bottom: 3.5rem;
+    }
+    .intro-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .intro-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* SECTION LABEL */
+    .s-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 1.25rem;
+    }
+
+    /* FONCTIONNEMENT */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      position: relative;
+    }
+    .step-card:hover { border-color: rgba(239,68,68,0.3); }
+    .step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: rgba(239,68,68,0.2);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .step-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .step-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* TYPES */
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+    .type-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+    }
+    .type-card:hover { border-color: rgba(239,68,68,0.3); }
+    .type-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      padding: 0.2rem 0.5rem;
+      background: var(--red-dim);
+      color: var(--red);
+      border-radius: 4px;
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+    }
+    .type-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .type-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* PROTECTION */
+    .protect-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 4rem;
+    }
+    .protect-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .protect-item:hover { border-color: rgba(59,130,246,0.3); }
+    .protect-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .protect-text strong {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .protect-text span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ACTUALITES */
+    .actu-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 4rem;
+    }
+    .actu-block h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .actu-block p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+    .source-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .source-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .source-link .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ALERTES */
+    .alertes-card {
+      background: linear-gradient(135deg, rgba(59,130,246,0.05) 0%, rgba(59,130,246,0.02) 100%);
+      border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 4rem;
+    }
+    .alertes-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .alertes-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      max-width: 600px;
+    }
+    .alert-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .alert-tag {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .btn-alert {
+      display: inline-block;
+      padding: 0.65rem 1.3rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .btn-alert:hover { background: #2563EB; }
+
+    /* BACK */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+    }
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; left: 0; right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+      }
+      .burger { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Rayane<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#about">À propos</a></li>
+      <li><a href="index.html#skills">Compétences</a></li>
+      <li><a href="index.html#projects">Projets</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="veille.html" class="active">Veille</a></li>
+    </ul>
+    <button class="burger" id="burger"></button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="wrap">
+
+    <!-- EN-TÊTE -->
+    <p class="page-eyebrow">Veille technologique</p>
+    <h1 class="page-title">Attaques par<br><em>ransomware</em></h1>
+    <p class="page-subtitle">Je suis l'évolution des ransomwares : comment ils fonctionnent, qui ils visent, et comment s'en protéger. C'est le sujet de ma veille depuis le début de l'année.
+    </p>
+
+    <!-- INTRO -->
+    <div class="intro-card">
+      <h3>Qu'est-ce qu'un ransomware ?</h3>
+      <p>Un ransomware est un logiciel malveillant qui chiffre les fichiers d'une victime et réclame une rançon en échange de la clé de déchiffrement. Les cibles peuvent être des particuliers, des entreprises ou des infrastructures critiques (hôpitaux, collectivités...). C'est aujourd'hui l'une des menaces cyber les plus actives et les plus coûteuses au monde.
+      </p>
+    </div>
+
+    <!-- FONCTIONNEMENT -->
+    <p class="s-label">Comment ça fonctionne</p>
+    <div class="how-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Infection</div>
+        <p class="step-desc">L'attaquant accède au système via phishing, exploit ou accès RDP exposé.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Propagation</div>
+        <p class="step-desc">Le malware se déplace latéralement dans le réseau pour maximiser son impact.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Exfiltration</div>
+        <p class="step-desc">Les données sensibles sont copiées avant le chiffrement (double extorsion).</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">Chiffrement</div>
+        <p class="step-desc">Les fichiers sont chiffrés. L'entreprise perd l'accès à ses données.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-title">Rançon</div>
+        <p class="step-desc">Une demande est envoyée, souvent en cryptomonnaie, avec une deadline.</p>
+      </div>
+    </div>
+
+    <!-- TYPES -->
+    <p class="s-label">Types de ransomwares notables</p>
+    <div class="types-grid">
+      <div class="type-card">
+        <span class="type-tag">Locker</span>
+        <div class="type-name">Locker Ransomware</div>
+        <p class="type-desc">Bloque l'accès à l'interface du système entier, sans chiffrer les fichiers.</p>
+      </div>
+      <div class="type-card">
+        <span class="type-tag">Crypto</span>
+        <div class="type-name">Crypto Ransomware</div>
+        <p class="type-desc">Chiffre les fichiers ciblés. Le plus répandu. Exemple : WannaCry, Ryuk, LockBit.</p>
+      </div>
+      <div class="type-card">
+        <span class="type-tag">RaaS</span>
+        <div class="type-name">Ransomware-as-a-Service</div>
+        <p class="type-desc">Des groupes criminels vendent leur outil à des affiliés, comme un SaaS. Très répandu aujourd'hui.</p>
+      </div>
+      <div class="type-card">
+        <span class="type-tag">Double</span>
+        <div class="type-name">Double extorsion</div>
+        <p class="type-desc">Chiffrement + menace de publier les données volées si la rançon n'est pas payée.</p>
+      </div>
+    </div>
+
+    <!-- PROTECTION -->
+    <p class="s-label">Se protéger</p>
+    <div class="protect-list">
+      <div class="protect-item">
+        <span class="protect-icon"></span>
+        <div class="protect-text">
+          <strong>Sauvegardes régulières (règle 3-2-1)</strong>
+          <span>3 copies, 2 supports différents, 1 hors-site. Tester la restauration régulièrement.</span>
+        </div>
+      </div>
+      <div class="protect-item">
+        <span class="protect-icon"></span>
+        <div class="protect-text">
+          <strong>Mises à jour et correctifs</strong>
+          <span>La majorité des ransomwares exploitent des failles connues et non patchées.</span>
+        </div>
+      </div>
+      <div class="protect-item">
+        <span class="protect-icon"></span>
+        <div class="protect-text">
+          <strong>Authentification forte (MFA)</strong>
+          <span>L'accès RDP et les comptes admin doivent être protégés par MFA sans exception.</span>
+        </div>
+      </div>
+      <div class="protect-item">
+        <span class="protect-icon"></span>
+        <div class="protect-text">
+          <strong>Sensibilisation au phishing</strong>
+          <span>La grande majorité des infections commence par un email frauduleux. Former les équipes.</span>
+        </div>
+      </div>
+      <div class="protect-item">
+        <span class="protect-icon"></span>
+        <div class="protect-text">
+          <strong>Principe du moindre privilège</strong>
+          <span>Limiter les droits des utilisateurs réduit drastiquement la propagation latérale.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTUALITES -->
+    <div class="actu-block">
+      <h3>Suivre l'actualité ransomware</h3>
+      <p>Sources que je consulte régulièrement pour rester à jour sur les nouvelles attaques, groupes et techniques.</p>
+      <div class="sources-grid">
+        <a href="https://www.cert.ssi.gouv.fr/" target="_blank" class="source-link">
+          <span class="dot"></span>CERT-FR (ANSSI)
+        </a>
+        <a href="https://www.bleepingcomputer.com/tag/ransomware/" target="_blank" class="source-link">
+          <span class="dot"></span>BleepingComputer
+        </a>
+        <a href="https://www.cybermalveillance.gouv.fr/" target="_blank" class="source-link">
+          <span class="dot"></span>Cybermalveillance.fr
+        </a>
+        <a href="https://www.secureworks.com/research" target="_blank" class="source-link">
+          <span class="dot"></span>Secureworks
+        </a>
+        <a href="https://therecord.media/ransomware" target="_blank" class="source-link">
+          <span class="dot"></span>The Record
+        </a>
+        <a href="https://www.cisa.gov/ransomware" target="_blank" class="source-link">
+          <span class="dot"></span>CISA
+        </a>
+      </div>
+    </div>
+
+    <!-- GOOGLE ALERTES -->
+    <div class="alertes-card">
+      <h3>Ma méthode : Google Alertes</h3>
+      <p>Pour ne pas rater une actualité importante, j'utilise Google Alertes. J'ai configuré des alertes sur plusieurs mots-clés liés aux ransomwares. Dès qu'un article ou une alerte sort, je reçois un email automatique.
+      </p>
+      <div class="alert-tags">
+        <span class="alert-tag">ransomware</span>
+        <span class="alert-tag">cyberattaque France</span>
+        <span class="alert-tag">LockBit</span>
+        <span class="alert-tag">ransomware hospital</span>
+        <span class="alert-tag">ANSSI alerte</span>
+        <span class="alert-tag">double extorsion</span>
+      </div>
+      <a href="https://www.google.com/alerts" target="_blank" class="btn-alert">Configurer Google Alertes →</a>
+    </div>
+
+    <!-- RETOUR -->
+    <a href="index.html" class="back-link">← Retour au portfolio</a>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p>© 2026 Rayane Rebaa — BTS SIO SLAM</p>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    burger.textContent = nav.classList.contains('open') ? '' : '';
+  });
+</script>
+</body>
+</html>
